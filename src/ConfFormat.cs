@@ -241,6 +241,7 @@ internal static class ConfFormat
         SensorNamesConfig s = cfg.Sensors;
         s.CpuLoad = Sensor(nameof(s.CpuLoad)) ?? s.CpuLoad;
         s.CpuTemp = Sensor(nameof(s.CpuTemp)) ?? s.CpuTemp;
+        s.VrmTemp = Sensor(nameof(s.VrmTemp)) ?? s.VrmTemp;
         s.CpuPower = Sensor(nameof(s.CpuPower)) ?? s.CpuPower;
         s.CpuClockCores = file.Text(SensorsSection, nameof(s.CpuClockCores)) ?? s.CpuClockCores;
         s.RamUsed = Sensor(nameof(s.RamUsed)) ?? s.RamUsed;
@@ -412,6 +413,9 @@ internal static class ConfFormat
          .Value(nameof(s.CpuLoad), s.CpuLoad)
          .Value(nameof(s.CpuTemp), s.CpuTemp)
          .Value(nameof(s.CpuPower), s.CpuPower).Blank();
+
+        w.Note("Motherboard VRM/MOSFET temperature; the debug log lists all motherboard temperature sensors; empty hides it.")
+         .Value(nameof(s.VrmTemp), s.VrmTemp).Blank();
 
         w.Note("CPU clock: average of the cores whose name has this word; none match — all but E-cores.")
          .Value(nameof(s.CpuClockCores), s.CpuClockCores).Blank();

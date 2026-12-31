@@ -168,7 +168,7 @@ public partial class StatsWindow : Window
 
         CpuTitle.Text = Headline(Text.StatsCpu, r.CpuLoad, "%");
         CpuLevel.Value = r.CpuLoad ?? 0;
-        Note(CpuNote, Join(Unit(r.CpuClockMhz, "MHz"), Unit(r.CpuPowerW, "W")));
+        Note(CpuNote, CpuSummary(r));
 
         // Fan speeds get a tagged line of their own: with three or four there is no telling the
         // cooler from the pump. The card fan stays with the card, there being only one.
@@ -241,6 +241,10 @@ public partial class StatsWindow : Window
     // The temperature scale is a share of a hundred degrees: unlike load it has no percentage.
     private static double Percent(double? temperature) =>
         temperature is null ? 0 : Math.Clamp(temperature.Value / AppParameters.Layout.TemperatureScale * 100, 0, 100);
+
+    internal static string? CpuSummary(Readings r) =>
+        Join(Unit(r.CpuClockMhz, "MHz"), Unit(r.CpuPowerW, "W"),
+             r.VrmTempC is double vrm ? $"VRM {Unit(vrm, "°C")}" : null);
 
     private static string? Unit(double? value, string unit, int decimals = 0) =>
         value is null ? null : value.Value.ToString("F" + decimals, CultureInfo.InvariantCulture) + " " + unit;

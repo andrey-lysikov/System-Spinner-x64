@@ -22,7 +22,8 @@ public class ConfFormatTests
             SpinOnDesktop = false,
             AutoStart = false,
             Debug = true,
-            Sensors = { CpuLoad = { "CPU Core Max" }, VramUsed = { "My VRAM" }, CpuClockCores = "Core" },
+            Sensors = { CpuLoad = { "CPU Core Max" }, VrmTemp = { "VRM MOS" },
+                        VramUsed = { "My VRAM" }, CpuClockCores = "Core" },
             Fans = { Cpu = { "CPU Fan" }, Extra = { "System Fan #2", "PSU Fan" }, AverageCpu = true },
             Warn = { CpuTemp = 90, GpuTemp = 0, SysMem = 75, GpuMem = 80 },
             Osd = { AdjustmentSteps = 24, ControlExternalBrightness = false },
@@ -40,6 +41,7 @@ public class ConfFormatTests
         Assert.False(read.AutoStart);
         Assert.True(read.Debug);
         Assert.Contains("CPU Core Max", read.Sensors.CpuLoad);
+        Assert.Contains("VRM MOS", read.Sensors.VrmTemp);
         Assert.Contains("My VRAM", read.Sensors.VramUsed);
         Assert.Equal("Core", read.Sensors.CpuClockCores);
         Assert.Equal(new[] { "System Fan #2", "PSU Fan" }, read.Fans.Extra);
@@ -176,9 +178,10 @@ public class ConfFormatTests
     public void Датчики_читаются_из_своей_секции()
     {
         AppConfig read = ConfFormat.Read(
-            "[Sensors]\nRamUsed = Used Memory\nVramUsed = GPU Memory Used\nCpuClockCores = Core\n");
+            "[Sensors]\nRamUsed = Used Memory\nVrmTemp = VRM MOS\nVramUsed = GPU Memory Used\nCpuClockCores = Core\n");
 
         Assert.Equal(new[] { "Used Memory" }, read.Sensors.RamUsed);
+        Assert.Equal(new[] { "VRM MOS" }, read.Sensors.VrmTemp);
         Assert.Equal(new[] { "GPU Memory Used" }, read.Sensors.VramUsed);
         Assert.Equal("Core", read.Sensors.CpuClockCores);
     }

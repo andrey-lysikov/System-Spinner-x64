@@ -450,7 +450,7 @@ public sealed class ModeSupervisor : IDisposable
             : " SYS " + string.Join("·", r.ExtraFanRpm.Select(rpm => Show(rpm)));
 
         Log.Info($"readings: CPU {Show(r.CpuLoad)} % {Show(r.CpuTempC)} °C {Show(r.CpuPowerW)} W " +
-                 $"{Show(r.CpuClockMhz)} MHz {Show(r.SysMemUsedGb, 1)} GB " +
+                 $"{Show(r.CpuClockMhz)} MHz VRM {Show(r.VrmTempC)} °C {Show(r.SysMemUsedGb, 1)} GB " +
                  $"{Show(r.CpuFanRpm)}/{Show(r.AioFanRpm)} RPM{sys} | " +
                  $"GPU {Show(r.GpuLoad)} % {Show(r.GpuTempC)} °C {Show(r.GpuPowerW)} W " +
                  $"{Show(r.GpuClockMhz)} MHz {Show(r.GpuMemUsedGb, 1)}/{Show(r.GpuMemTotalGb, 1)} GB " +

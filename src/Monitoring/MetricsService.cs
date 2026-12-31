@@ -60,6 +60,7 @@ public sealed class Readings
 {
     public double? CpuLoad { get; set; }
     public double? CpuTempC { get; set; }
+    public double? VrmTempC { get; set; }
     public double? CpuPowerW { get; set; }
     public double? CpuClockMhz { get; set; }
     public double? SysMemUsedGb { get; set; }

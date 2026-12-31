@@ -125,6 +125,7 @@ public sealed class HardwareMonitor : IDisposable
     private IHardware? _gpu;
     private bool _gpuIntegrated;
     private IHardware? _memory;
+    private IHardware? _motherboard;
     private readonly List<IHardware> _fanSources = new();
 
     public HardwareMonitor(AppConfig cfg)
@@ -135,7 +136,7 @@ public sealed class HardwareMonitor : IDisposable
             IsCpuEnabled = true,
             IsGpuEnabled = true,
             IsMemoryEnabled = true,
-            IsMotherboardEnabled = true,   // SuperIO sensors: case and CPU fan speeds
+            IsMotherboardEnabled = true,   // SuperIO sensors: VRM temperature, case and CPU fan speeds
             IsControllerEnabled = true     // Aquacomputer / Corsair / NZXT — the AIO pump speed
         };
     }
@@ -156,6 +157,7 @@ public sealed class HardwareMonitor : IDisposable
     {
         _cpu = _computer.Hardware.FirstOrDefault(h => h.HardwareType == HardwareType.Cpu);
         _memory = _computer.Hardware.FirstOrDefault(h => h.HardwareType == HardwareType.Memory);
+        _motherboard = _computer.Hardware.FirstOrDefault(h => h.HardwareType == HardwareType.Motherboard);
 
         // A discrete card wins over the graphics in the processor; among cards NVIDIA, then AMD.
         var gpus = _computer.Hardware.Where(FanClassifier.IsGpu)
@@ -250,6 +252,7 @@ public sealed class HardwareMonitor : IDisposable
         {
             CpuLoad = Find(_cpu, SensorType.Load, names.CpuLoad),
             CpuTempC = Find(_cpu, SensorType.Temperature, names.CpuTemp),
+            VrmTempC = Find(_motherboard, SensorType.Temperature, names.VrmTemp),
             CpuPowerW = Find(_cpu, SensorType.Power, names.CpuPower),
 
             CpuClockMhz = PerformanceCoreClock(),
@@ -319,6 +322,7 @@ public sealed class HardwareMonitor : IDisposable
 
         Report("CpuLoad", _cpu, SensorType.Load, names.CpuLoad);
         Report("CpuTemp", _cpu, SensorType.Temperature, names.CpuTemp);
+        Report("VrmTemp", _motherboard, SensorType.Temperature, names.VrmTemp);
         Report("CpuPower", _cpu, SensorType.Power, names.CpuPower);
         Report("RamUsed", _memory, SensorType.Data, names.RamUsed);
         Report("RamFree", _memory, SensorType.Data, names.RamFree);
@@ -329,6 +333,7 @@ public sealed class HardwareMonitor : IDisposable
         Report("VramUsed", _gpu, SensorType.SmallData, names.VramUsed);
         Report("VramTotal", _gpu, SensorType.SmallData, names.VramTotal);
 
+        LogMotherboardTemperatures();
         LogVideoMemory();
 
         void Report(string setting, IHardware? hw, SensorType type, IReadOnlyList<string> wanted)
@@ -339,6 +344,25 @@ public sealed class HardwareMonitor : IDisposable
                 ? $"  {setting}: nothing matched {string.Join(", ", wanted)}"
                 : $"  {setting}: \"{sensor.Name}\" ({sensor.SensorType}) = " +
                   $"{sensor.Value?.ToString("0.##", CultureInfo.InvariantCulture) ?? "—"}");
+        }
+    }
+
+    private void LogMotherboardTemperatures()
+    {
+        if (_motherboard is null) return;
+
+        Log.Info("motherboard temperature sensors:");
+        LogHardware(_motherboard);
+
+        static void LogHardware(IHardware hw)
+        {
+            foreach (ISensor sensor in hw.Sensors.Where(s => s.SensorType == SensorType.Temperature))
+            {
+                Log.Info($"  [{hw.HardwareType}] {hw.Name} / \"{sensor.Name}\" = " +
+                         $"{sensor.Value?.ToString("0.##", CultureInfo.InvariantCulture) ?? "—"} °C");
+            }
+
+            foreach (IHardware sub in hw.SubHardware) LogHardware(sub);
         }
     }
 

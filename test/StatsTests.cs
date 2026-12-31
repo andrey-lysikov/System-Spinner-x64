@@ -114,6 +114,16 @@ public class StatsTests
         Assert.Equal(0, new Readings().BusiestLoad);
     }
 
+    [Theory]
+    [InlineData(70, "1106 MHz · 11 W · VRM 70 °C")]
+    [InlineData(null, "1106 MHz · 11 W")]
+    public void Строка_CPU_показывает_VRM_только_при_наличии_датчика(double? vrm, string expected)
+    {
+        var readings = new Readings { CpuClockMhz = 1106, CpuPowerW = 11, VrmTempC = vrm };
+
+        Assert.Equal(expected, StatsWindow.CpuSummary(readings));
+    }
+
     [Fact]
     public void Занятая_память_считается_от_суммы_занятой_и_свободной()
     {

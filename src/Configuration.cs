@@ -436,6 +436,8 @@ public sealed class SensorNamesConfig
         "Package"
     };
 
+    public List<string> VrmTemp { get; set; } = new() { "VRM", "MOSFET" };
+
     public List<string> CpuPower { get; set; } = new()
     {
         "CPU Package", "CPU Cores", "Package", "Core (SVI2 TFN)", "CPU SoC"
