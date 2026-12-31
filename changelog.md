@@ -1,5 +1,12 @@
 # Changelog
 
+## 2.4
+
+* Show motherboard VRM/MOSFET temperature next to CPU clock and power
+* List motherboard temperature sensor names in the debug log and make the VRM sensor configurable
+* Update TraceEvent, System.Management and test dependencies
+* Add tag-based releases and run tests on every push to main and pull request
+
 ## 2.3
 
 * Windows 10 support
