@@ -114,14 +114,20 @@ public class StatsTests
         Assert.Equal(0, new Readings().BusiestLoad);
     }
 
-    [Theory]
-    [InlineData(70, "1106 MHz · 11 W · VRM 70 °C")]
-    [InlineData(null, "1106 MHz · 11 W")]
-    public void Строка_CPU_показывает_VRM_только_при_наличии_датчика(double? vrm, string expected)
+    [Fact]
+    public void Строка_CPU_показывает_VRM()
     {
-        var readings = new Readings { CpuClockMhz = 1106, CpuPowerW = 11, VrmTempC = vrm };
+        var readings = new Readings { CpuClockMhz = 1106, CpuPowerW = 11, VrmTempC = 70 };
 
-        Assert.Equal(expected, StatsWindow.CpuSummary(readings));
+        Assert.Equal("1106 MHz · 11 W · VRM 70 °C", StatsWindow.CpuSummary(readings));
+    }
+
+    [Fact]
+    public void Без_VRM_строка_CPU_не_показывает_пустой_сегмент()
+    {
+        var readings = new Readings { CpuClockMhz = 1106, CpuPowerW = 11 };
+
+        Assert.Equal("1106 MHz · 11 W", StatsWindow.CpuSummary(readings));
     }
 
     [Fact]
