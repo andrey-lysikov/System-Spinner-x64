@@ -158,7 +158,7 @@ public sealed class OverlayViewModel : Observable
     private static (string Unit, int Slots) Shape(OverlayMetric name) => name switch
     {
         OverlayMetric.CpuLoad or OverlayMetric.GpuLoad => ("%", 3),
-        OverlayMetric.CpuTemp or OverlayMetric.GpuTemp => ("°C", 3),
+        OverlayMetric.CpuTemp or OverlayMetric.VrmTemp or OverlayMetric.GpuTemp => ("°C", 3),
         OverlayMetric.CpuPower or OverlayMetric.GpuPower => ("W", 3),
         OverlayMetric.CpuClock or OverlayMetric.GpuClock => ("MHz", 4),
         OverlayMetric.SysMemory or OverlayMetric.GpuMemory => ("GB", 4),
@@ -209,6 +209,7 @@ public sealed class OverlayViewModel : Observable
     {
         Show(OverlayMetric.CpuLoad, r.CpuLoad);
         Show(OverlayMetric.CpuTemp, r.CpuTempC);
+        ShowOrHide(OverlayMetric.VrmTemp, r.VrmTempC);
         Show(OverlayMetric.CpuPower, r.CpuPowerW);
         Show(OverlayMetric.CpuClock, r.CpuClockMhz);
         Show(OverlayMetric.SysMemory, r.SysMemUsedGb, decimals: 1);

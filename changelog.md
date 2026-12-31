@@ -2,7 +2,7 @@
 
 ## 2.4
 
-* Show motherboard VRM/MOSFET temperature next to CPU clock and power
+* Show motherboard VRM/MOSFET temperature in the stats window and configurable fullscreen panel
 * List motherboard temperature sensor names in the debug log and make the VRM sensor configurable
 * Update TraceEvent, System.Management and test dependencies
 * Add tag-based releases and run tests on every push to main and pull request

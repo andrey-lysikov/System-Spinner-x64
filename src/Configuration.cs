@@ -475,6 +475,7 @@ public enum OverlayMetric
 {
     CpuLoad,
     CpuTemp,
+    VrmTemp,
     CpuPower,
     CpuClock,
     SysMemory,

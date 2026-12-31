@@ -124,6 +124,25 @@ public class OverlayRowTests
     }
 
     [Fact]
+    public void VRM_остаётся_в_строке_CPU_и_обновляется()
+    {
+        AppConfig cfg = ConfFormat.Read("[FullScreenOverlay]\nRow1 = CPU: CpuLoad, VrmTemp\n");
+        OverlayRow row = Assert.Single(cfg.Appearance.Rows);
+        Assert.Equal(new[] { OverlayMetric.CpuLoad, OverlayMetric.VrmTemp }, row.Metrics);
+
+        var vm = new OverlayViewModel(cfg.Appearance.Rows);
+        vm.Apply(new SystemSpinnerX64.Monitoring.Readings { CpuLoad = 12, VrmTempC = 70 });
+
+        Metric vrm = vm.Groups[0].Metrics[1];
+        Assert.Equal("°C", vrm.Unit);
+        Assert.Equal("70", vrm.Value);
+        Assert.True(vrm.Visible);
+
+        vm.Apply(new SystemSpinnerX64.Monitoring.Readings());
+        Assert.False(vrm.Visible);
+    }
+
+    [Fact]
     public void Панель_строится_ровно_по_конфигу()
     {
         var rows = new[]
