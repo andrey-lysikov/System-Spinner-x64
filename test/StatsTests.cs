@@ -3,6 +3,7 @@
 
 using System;
 using System.Linq;
+using SystemSpinnerX64.Localization;
 using SystemSpinnerX64.Monitoring;
 using SystemSpinnerX64.Views;
 using Xunit;
@@ -112,6 +113,13 @@ public class StatsTests
         // No card in the machine, or its load did not read: the processor decides alone.
         Assert.Equal(40, new Readings { CpuLoad = 40 }.BusiestLoad);
         Assert.Equal(0, new Readings().BusiestLoad);
+    }
+
+    [Fact]
+    public void Остановленный_вентилятор_GPU_показывает_ноль()
+    {
+        Assert.Equal($"0 {Text.Rpm}", StatsWindow.GpuFan(0));
+        Assert.Equal($"0 {Text.Rpm}", StatsWindow.GpuFan(0.5));
     }
 
     [Fact]

@@ -31,6 +31,19 @@
             <Setter Property="Margin" Value="0,6,0,0" />
         </Style>
 
+        <Style x:Key="BarNote" TargetType="TextBlock" BasedOn="{StaticResource RowNote}">
+            <Setter Property="TextWrapping" Value="NoWrap" />
+            <Setter Property="TextTrimming" Value="None" />
+            <Setter Property="Margin" Value="0" />
+        </Style>
+
+        <Style x:Key="BarNoteFrame" TargetType="Viewbox">
+            <Setter Property="MaxHeight" Value="16" />
+            <Setter Property="Margin" Value="0,6,0,0" />
+            <Setter Property="Stretch" Value="Uniform" />
+            <Setter Property="StretchDirection" Value="DownOnly" />
+        </Style>
+
         <Style x:Key="Bar" TargetType="views:SegmentedLevelControl">
             <Setter Property="Height" Value="15" />
             <Setter Property="SegmentCount" Value="20" />
@@ -53,13 +66,22 @@
                 <TextBlock x:Name="CpuTitle" Style="{StaticResource RowTitle}" />
             </StackPanel>
             <views:SegmentedLevelControl x:Name="CpuLevel" Style="{StaticResource Bar}" />
-            <TextBlock x:Name="CpuNote" Style="{StaticResource RowNote}" />
+            <Viewbox Style="{StaticResource BarNoteFrame}"
+                     Visibility="{Binding Visibility, ElementName=CpuNote}">
+                <TextBlock x:Name="CpuNote" Style="{StaticResource BarNote}" />
+            </Viewbox>
 
-            <TextBlock x:Name="FanNote" Style="{StaticResource RowNote}" Margin="0,3,0,0" />
+            <Viewbox Style="{StaticResource BarNoteFrame}" Margin="0,3,0,0"
+                     Visibility="{Binding Visibility, ElementName=FanNote}">
+                <TextBlock x:Name="FanNote" Style="{StaticResource BarNote}" />
+            </Viewbox>
 
             <TextBlock x:Name="GpuTitle" Style="{StaticResource RowTitle}" Margin="0,12,0,4" />
             <views:SegmentedLevelControl x:Name="GpuLevel" Style="{StaticResource Bar}" />
-            <TextBlock x:Name="GpuNote" Style="{StaticResource RowNote}" />
+            <Viewbox Style="{StaticResource BarNoteFrame}"
+                     Visibility="{Binding Visibility, ElementName=GpuNote}">
+                <TextBlock x:Name="GpuNote" Style="{StaticResource BarNote}" />
+            </Viewbox>
 
             <Separator x:Name="Line1" Margin="0,12,0,12" />
 

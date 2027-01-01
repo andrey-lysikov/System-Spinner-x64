@@ -255,9 +255,9 @@ public partial class StatsWindow : Window
         return joined.Length == 0 ? null : joined;
     }
 
-    // A card fan at zero is stopped on purpose (semi-passive mode), as with the fans above.
-    private static string? GpuFan(double? rpm) =>
-        rpm is < 1 ? Text.StatsFanStopped : Unit(rpm, Text.Rpm);
+    // Zero is a real reading in semi-passive mode, not a missing sensor.
+    internal static string? GpuFan(double? rpm) =>
+        rpm is < 1 ? Unit(0, Text.Rpm) : Unit(rpm, Text.Rpm);
 
     // Fan speeds with tags: "CPU 903 · AIO 2210 · SYS 1200".
     private static string? Fans(Readings r)
